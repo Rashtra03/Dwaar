@@ -8,7 +8,7 @@ import ticketRoutes from './routes/tickets.js';
 
 const clientDist = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
-export function createApp() {
+export function createApp({ beforeApi } = {}) {
   const app = express();
 
   // Needed behind a hosting proxy so rate limits see the visitor's IP.
@@ -23,6 +23,8 @@ export function createApp() {
     })
   );
   app.use(express.json({ limit: '20kb' }));
+
+  if (beforeApi) app.use('/api', beforeApi);
 
   app.use('/api/auth', authRoutes);
   app.use('/api/events', eventRoutes);
