@@ -1,0 +1,45 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly
+labels: ["bug", "ecwocs27"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please search existing issues before creating a new one.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this?
+      placeholder: |
+        1. Go to '...'
+        2. Click '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser / OS / Node.js version (if relevant)
+      placeholder: e.g., Chrome on Android, Node 22.12
+  - type: checkboxes
+    id: claim
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to be assigned to work on this issue (for ECWOCS27)

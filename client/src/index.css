@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/anek-latin/wdth.css';
+
+/* Colours come from a college gate: stamp-pad ink and marigold garlands. */
+@theme {
+  --color-ink: #1b2a6b;
+  --color-marigold: #f2a900;
+  --color-page: #eef0f6;
+  --color-text: #171a26;
+  --color-muted: #555b70;
+  --color-line: #cdd1e0;
+  --color-admit: #126b41;
+  --color-reject: #b4232a;
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-text font-sans text-[17px] leading-relaxed antialiased;
+  }
+  h1 {
+    @apply text-ink text-4xl leading-[1.05] font-bold text-balance;
+    font-stretch: 85%;
+  }
+  h2 {
+    @apply text-ink text-2xl leading-tight font-semibold;
+    font-stretch: 90%;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply bg-ink inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[4px] px-5 font-semibold text-white hover:brightness-125 disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply border-ink text-ink inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[4px] border-2 px-4 font-semibold hover:bg-white;
+  }
+  .field {
+    @apply border-line focus:border-ink mt-1 block min-h-11 w-full rounded-[4px] border-2 bg-white px-3 py-2;
+  }
+  .link {
+    @apply text-ink font-semibold underline underline-offset-4;
+  }
+
+  /* The pass: a stub joined to the body by a perforated edge. */
+  .pass {
+    @apply bg-white;
+    border-top: 10px solid var(--color-marigold);
+  }
+  .perforation {
+    position: relative;
+    border-top: 2px dashed var(--color-line);
+  }
+  .perforation::before,
+  .perforation::after {
+    content: '';
+    position: absolute;
+    top: -13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-page);
+  }
+  .perforation::before {
+    left: -12px;
+  }
+  .perforation::after {
+    right: -12px;
+  }
+
+  /* The gate result, pressed on like a rubber stamp. */
+  .stamp {
+    @apply border-[6px] border-double px-5 py-4 text-center;
+    animation: press 180ms ease-out;
+  }
+}
+
+@keyframes press {
+  from {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+}

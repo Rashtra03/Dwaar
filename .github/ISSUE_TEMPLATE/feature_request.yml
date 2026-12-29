@@ -1,0 +1,38 @@
+name: Feature request / enhancement
+description: Suggest an improvement or new feature for Dwaar
+labels: ["enhancement", "ecwocs27"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Remember to wait for assignment from the Project Admin before opening a PR.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What problem does this solve for attendees or organizers?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, UI, or API change you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know this task is complete?
+      placeholder: |
+        - [ ] ...
+        - [ ] Tests updated (if server changed)
+    validations:
+      required: false
+  - type: checkboxes
+    id: claim
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to be assigned to work on this issue (for ECWOCS27)
