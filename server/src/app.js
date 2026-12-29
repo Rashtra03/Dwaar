@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import helmet from 'helmet';
+import mongoose from 'mongoose';
 import authRoutes from './routes/auth.js';
 import eventRoutes from './routes/events.js';
 import ticketRoutes from './routes/tickets.js';
@@ -46,3 +47,30 @@ export function createApp({ beforeApi } = {}) {
 
   return app;
 }
+
+let dbReady;
+
+async function connectDb() {
+  if (mongoose.connection.readyState === 1) return;
+  const { MONGODB_URI, JWT_SECRET } = process.env;
+  if (!MONGODB_URI || !JWT_SECRET) {
+    throw new Error('Set MONGODB_URI and JWT_SECRET environment variables.');
+  }
+  dbReady ??= mongoose.connect(MONGODB_URI).catch((error) => {
+    dbReady = undefined;
+    throw error;
+  });
+  await dbReady;
+}
+
+// Default export for Vercel's Express runtime (connects to MongoDB lazily on /api requests).
+export default createApp({
+  beforeApi: async (req, res, next) => {
+    try {
+      await connectDb();
+      next();
+    } catch (error) {
+      next(error);
+    }
+  },
+});
